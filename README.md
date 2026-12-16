@@ -1,5 +1,5 @@
 # AI Security Lab 
-https://github.com/vinaykumarhm07-ux/ai-security-lab
+
 
 <p align="center">
   <strong>AI SECURITY · RED TEAMING · TRUST & SAFETY</strong><br/>
