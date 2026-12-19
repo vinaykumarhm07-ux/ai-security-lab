@@ -7,6 +7,10 @@ A small, intentionally vulnerable AI application used to practise QA automation,
 - **Verified findings:** an unauthenticated session read on `/sessions/{id}` (BOLA), a 200 status returned for failed logins, and a seeded cross-user session bug proven by a fail-first test.
 - **Not built yet:** CI gate, red-team harness, attack success rate measurement, evaluation suite.
 
+## Case studies
+- [Cross-user session bug (fail-first)](docs/case-studies/01-cross-user-session.md)
+- [Unauthenticated read of /sessions/{id} (BOLA)](docs/case-studies/02-bola-sessions.md)
+
 ## Run it (Windows PowerShell)
 ```powershell
 pip install -r requirements.txt
