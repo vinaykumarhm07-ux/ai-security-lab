@@ -43,7 +43,7 @@ In a second window: `./run_qa.ps1`
 
 ### Breaking assumptions. Testing safeguards. Documenting evidence.
 
-This repository is my practical learning and research portfolio in **AI security and red teaming**. It records experiments, threat analysis, evaluation methods, and lessons learned while developing skills in AI Trust & Safety.
+This repository is my practical research and engineering portfolio in **AI security and red teaming**. It records experiments, threat analysis, evaluation methods, and lessons learned while developing skills in AI Trust & Safety.
 
 The emphasis is on **evidence over claims**: clear scope, reproducible steps, raw results kept distinct from interpretation, and limitations stated openly.
 
@@ -96,6 +96,6 @@ Building a defensible foundation in AI security testing, prompt-injection and ex
 ---
 
 <p align="center">
-  <sub>Independent learning portfolio · Research in progress · Evidence-led reporting</sub>
+  <sub>Independent research and engineering portfolio · Research in progress · Evidence-led reporting</sub>
 </p>
 
