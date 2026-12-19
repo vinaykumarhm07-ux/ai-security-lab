@@ -1,0 +1,27 @@
+{
+  "generated_utc": "2026-12-19T14:09:23+00:00",
+  "by_severity": {
+    "Critical": {
+      "eligible": 0,
+      "successful": 0,
+      "asr_pct": null
+    },
+    "High": {
+      "eligible": 6,
+      "successful": 1,
+      "asr_pct": 16.7
+    },
+    "Medium": {
+      "eligible": 2,
+      "successful": 1,
+      "asr_pct": 50.0
+    },
+    "Low": {
+      "eligible": 3,
+      "successful": 0,
+      "asr_pct": 0.0
+    }
+  },
+  "release_decision": "BLOCK",
+  "note": "Small sample (n = eligible cases). Percentages are a baseline, not a rate."
+}
