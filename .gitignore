@@ -1,0 +1,9 @@
+.venv/
+__pycache__/
+*.pyc
+.pytest_cache/
+reports/
+test-results/
+sut_out.log
+sut_err.log
+.env

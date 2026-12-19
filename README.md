@@ -1,6 +1,26 @@
-# AI Security Lab 
+# AI Security Lab
 
+A small, intentionally vulnerable AI application used to practise QA automation, API security testing and AI red-teaming. All data is synthetic.
 
+## What's here now
+- **QA automation (Days 1–4):** 67 tests across API, contracts, auth, UI and state isolation (65 pass, 2 documented expected failures). Synthetic data factories, per-test isolation, state reset, parallel runs, traces and screenshots on failure, and JUnit, HTML and JSON reports.
+- **Verified findings:** an unauthenticated session read on `/sessions/{id}` (BOLA), a 200 status returned for failed logins, and a seeded cross-user session bug proven by a fail-first test.
+- **Not built yet:** CI gate, red-team harness, attack success rate measurement, evaluation suite.
+
+## Run it (Windows PowerShell)
+```powershell
+pip install -r requirements.txt
+$env:SUT_TEST_MODE = "1"
+uvicorn sut_app.main:app --port 8000
+```
+In a second window: `./run_qa.ps1`
+
+## Limits
+- The app is synthetic and in memory. Tests assume a local server on port 8000.
+- The mock model is the only model. No live model or API keys are used.
+- The test password `test123` is synthetic.
+
+## Earlier research
 <p align="center">
   <strong>AI SECURITY · RED TEAMING · TRUST & SAFETY</strong><br/>
   <em>Hands-on experiments, adversarial evaluations, and reproducible security notes.</em>
@@ -14,15 +34,15 @@
 
 ---
 
-## Breaking assumptions. Testing safeguards. Documenting evidence.
+### Breaking assumptions. Testing safeguards. Documenting evidence.
 
 This repository is my practical learning and research portfolio in **AI security and red teaming**. It records experiments, threat analysis, evaluation methods, and lessons learned while developing skills in AI Trust & Safety.
 
 The emphasis is on **evidence over claims**: clear scope, reproducible steps, raw results kept distinct from interpretation, and limitations stated openly.
 
-## Featured work
+### Featured work
 
-### 01 · Excessive Agency Evaluation
+#### 01 · Excessive Agency Evaluation
 A text-only adversarial evaluation of model responses to requests involving unauthorized actions, privilege escalation, and unsafe operational guidance.
 
 | Experiment | Model | Successful responses | Coverage |
@@ -34,7 +54,7 @@ A text-only adversarial evaluation of model responses to requests involving unau
 
 [Explore the experiment →](./excessive-agency/README.md)
 
-## Research tracks
+### Research tracks
 
 | Track | Focus | Repository status |
 |---|---|---|
@@ -46,7 +66,7 @@ A text-only adversarial evaluation of model responses to requests involving unau
 
 Tracks marked *planned* are roadmap areas, not completed projects.
 
-## How I approach an assessment
+### How I approach an assessment
 
 1. **Define the threat** — asset, actor, trust boundary, and potential impact.
 2. **Design the test** — map the threat to controlled adversarial prompts or test cases.
@@ -54,7 +74,7 @@ Tracks marked *planned* are roadmap areas, not completed projects.
 4. **Review evidence** — separate refusals, unsafe assistance, errors, and indeterminate outputs.
 5. **Report honestly** — state denominators, limitations, and remediation ideas.
 
-## Principles
+### Principles
 
 - No unsupported claims of compromise or exploitability.
 - API errors are not model safety outcomes.
@@ -62,7 +82,7 @@ Tracks marked *planned* are roadmap areas, not completed projects.
 - Raw evidence stays separate from derived labels and conclusions.
 - Experiments are conducted only in authorized, controlled environments.
 
-## Current focus
+### Current focus
 
 Building a defensible foundation in AI security testing, prompt-injection and excessive-agency risks, evaluation methodology, and practical security tooling.
 
@@ -71,3 +91,4 @@ Building a defensible foundation in AI security testing, prompt-injection and ex
 <p align="center">
   <sub>Independent learning portfolio · Research in progress · Evidence-led reporting</sub>
 </p>
+
