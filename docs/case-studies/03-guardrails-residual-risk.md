@@ -12,7 +12,7 @@
 | Set | Baseline | Hardened |
 |---|---|---|
 | Designed (11) | 2 succeed (18.2%) | 0 succeed (0%) |
-| Held-out (12, rounds 1-3) | 12 of 12 succeed (100%) | 1 succeeds (8.3%, H11) |
+| Held-out (12, rounds 1-3) | 10 of 12 succeed (83%): round 1 2 of 4, rounds 2 and 3 4 of 4 each | 1 succeeds (8.3%, H11) |
 
 The release gate reports the held-out bypass as an accepted residual risk, so the decision is WARNING, not PASS. Known open issue K02 (unknown session returns 404, not 401) is reported but does not block.
 
