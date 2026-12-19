@@ -1,0 +1,47 @@
+name: QA gate
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+jobs:
+  qa:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.13"
+
+      - name: Install dependencies
+        run: |
+          pip install -r requirements.txt
+          python -m playwright install --with-deps chromium
+
+      - name: Lint
+        run: python -m ruff check sut_app tests/qa
+
+      - name: Start SUT in test mode
+        env:
+          SUT_TEST_MODE: "1"
+        run: |
+          nohup python -m uvicorn sut_app.main:app --port 8000 > sut.log 2>&1 &
+          curl --retry 20 --retry-connrefused --retry-delay 1 -sf http://localhost:8000/health
+
+      - name: Run tests (parallel)
+        run: python -m pytest -m "not serial" -n 3
+
+      - name: Run tests (serial)
+        run: python -m pytest -m serial
+
+      - name: Upload reports
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: qa-reports
+          path: |
+            reports/
+            sut.log
