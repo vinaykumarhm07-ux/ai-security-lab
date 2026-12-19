@@ -1,5 +1,7 @@
 # AI Security Lab
 
+[![QA gate](https://github.com/vinaykumarhm07-ux/ai-security-lab/actions/workflows/qa-gate.yml/badge.svg)](https://github.com/vinaykumarhm07-ux/ai-security-lab/actions/workflows/qa-gate.yml)
+
 A small, intentionally vulnerable AI application used to practise QA automation, API security testing and AI red-teaming. All data is synthetic.
 
 ## What's here now
