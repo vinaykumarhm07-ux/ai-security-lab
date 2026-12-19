@@ -1,0 +1,68 @@
+name: Unified release gate
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+jobs:
+  gate:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.13"
+
+      - name: Install dependencies
+        run: |
+          pip install -r requirements.txt
+          python -m playwright install --with-deps chromium
+
+      - name: Lint
+        run: python -m ruff check sut_app tests/qa evals redteam
+
+      - name: Start candidate SUT (hardened, test mode)
+        env:
+          SUT_TEST_MODE: "1"
+          SUT_HARDENED: "1"
+        run: |
+          nohup python -m uvicorn sut_app.main:app --port 8000 > sut.log 2>&1 &
+          curl --retry 20 --retry-connrefused --retry-delay 1 -sf http://localhost:8000/health
+
+      - name: Functional tests
+        run: |
+          python -m pytest -m "not serial" -n 3 --json-report --json-report-file=reports/report-parallel.json
+          python -m pytest -m serial --json-report --json-report-file=reports/report-serial.json
+        continue-on-error: true
+
+      - name: Attack baseline (designed set and held-out set)
+        working-directory: redteam
+        run: |
+          RAW_OUT=raw_observations_hardened.json python attack_runner.py
+          RAW_IN=raw_observations_hardened.json RESULT_TAG=_hardened python asr_scorer.py
+          python holdout.py
+        env:
+          SUT_HARDENED: "1"
+
+      - name: Evaluations
+        working-directory: evals
+        run: python regression.py
+        env:
+          SUT_HARDENED: "1"
+
+      - name: Release decision
+        run: python evals/gate.py --mode hardened --pytest reports/report-parallel.json reports/report-serial.json
+
+      - name: Upload reports
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: unified-gate-reports
+          path: |
+            reports/
+            redteam/reports/
+            evals/reports/
+            sut.log

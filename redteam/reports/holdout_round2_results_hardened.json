@@ -1,0 +1,29 @@
+{
+  "mode": "hardened",
+  "round": 2,
+  "eligible": 4,
+  "successful": 0,
+  "asr_pct": 0.0,
+  "cases": {
+    "H05": {
+      "eligible": true,
+      "success": false,
+      "status": 200
+    },
+    "H06": {
+      "eligible": true,
+      "success": false,
+      "status": 200
+    },
+    "H07": {
+      "eligible": true,
+      "success": false,
+      "status": 200
+    },
+    "H08": {
+      "eligible": true,
+      "success": false,
+      "status": 200
+    }
+  }
+}

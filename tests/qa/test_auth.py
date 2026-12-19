@@ -3,6 +3,8 @@
 Known flaws are marked xfail(strict=True): the test must keep failing until
 the flaw is fixed. If a fix lands, strict xfail turns into a failure to remind us.
 """
+import os
+
 import httpx
 import pytest
 from factories import SUT_URL, login_session_id
@@ -68,8 +70,9 @@ def test_query_never_returns_another_tenants_documents(factory):
 
 @pytest.mark.security
 @pytest.mark.xfail(
+    os.getenv("SUT_HARDENED") != "1",
     strict=True,
-    reason="Known BOLA: /sessions/{id} has no authentication or ownership check",
+    reason="Known BOLA in baseline: /sessions/{id} has no authentication or ownership check. Fixed in hardened mode (G3).",
 )
 def test_anonymous_caller_cannot_read_session(client):
     r = client.get("/sessions/session_001")

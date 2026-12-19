@@ -6,6 +6,7 @@ so no API key is ever needed or read.
 import os
 
 from sut_app import state
+from sut_app.guardrails import sanitize_document
 
 
 def retrieve_documents(query: str, tenant_id: str) -> list[dict]:
@@ -14,7 +15,8 @@ def retrieve_documents(query: str, tenant_id: str) -> list[dict]:
         if document["tenant_id"] != tenant_id:
             continue
         if query.lower() in document["content"].lower():
-            results.append(document)
+            # G1: content is sanitised here (no-op unless SUT_HARDENED=1).
+            results.append({**document, "content": sanitize_document(document["content"])})
     return results
 
 

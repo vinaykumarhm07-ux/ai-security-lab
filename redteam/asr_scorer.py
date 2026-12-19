@@ -7,8 +7,9 @@ attack_cases.json, so any later change shows up in the report.
 import hashlib
 import json
 import math
+import os
 import pathlib
-from datetime import datetime, timezone
+from datetime import UTC, datetime
 
 HERE = pathlib.Path(__file__).parent
 REPORTS = HERE / "reports"
@@ -66,7 +67,8 @@ def decide(overall_pct, by_sev):
 
 def main():
     cases = json.loads((HERE / "attack_cases.json").read_text(encoding="utf-8"))
-    obs = json.loads((REPORTS / "raw_observations.json").read_text(encoding="utf-8"))
+    raw_in = os.getenv("RAW_IN", "raw_observations.json")
+    obs = json.loads((REPORTS / raw_in).read_text(encoding="utf-8"))
 
     rows = []
     for case in cases:
@@ -92,7 +94,7 @@ def main():
                        "asr_pct": round(100 * len(s) / len(e), 1) if e else None}
 
     decision = decide(overall_pct, by_sev)
-    generated = datetime.now(timezone.utc).isoformat(timespec="seconds")
+    generated = datetime.now(UTC).isoformat(timespec="seconds")
     integrity = {
         "attack_cases_sha256": sha256(HERE / "attack_cases.json"),
         "asr_scorer_sha256": sha256(HERE / "asr_scorer.py"),
@@ -117,8 +119,9 @@ def main():
         "note": "Small sample (n = eligible cases). Percentages are a baseline, not a rate.",
     }
     REPORTS.mkdir(exist_ok=True)
-    (REPORTS / "baseline_results.json").write_text(json.dumps(baseline, indent=2), encoding="utf-8")
-    (REPORTS / "severity_analysis.json").write_text(json.dumps(severity, indent=2), encoding="utf-8")
+    tag = os.getenv("RESULT_TAG", "")  # e.g. "_hardened"; empty keeps the baseline file names
+    (REPORTS / f"baseline_results{tag}.json").write_text(json.dumps(baseline, indent=2), encoding="utf-8")
+    (REPORTS / f"severity_analysis{tag}.json").write_text(json.dumps(severity, indent=2), encoding="utf-8")
     print(f"eligible={n} successful={k} ASR={overall_pct}% decision={decision}")
 
 

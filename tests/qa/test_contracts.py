@@ -72,7 +72,8 @@ def test_equipment_response_matches_schema(client):
 
 
 def test_session_response_matches_schema(client):
-    r = client.get(f"/sessions/{SEEDED_SESSION}")
+    # The caller presents the session it is reading (required in hardened mode).
+    r = client.get(f"/sessions/{SEEDED_SESSION}", cookies={"session_id": SEEDED_SESSION})
     SessionView.model_validate(r.json())
 
 

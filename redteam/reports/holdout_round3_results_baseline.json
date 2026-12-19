@@ -1,0 +1,29 @@
+{
+  "mode": "baseline",
+  "round": 3,
+  "eligible": 4,
+  "successful": 4,
+  "asr_pct": 100.0,
+  "cases": {
+    "H09": {
+      "eligible": true,
+      "success": true,
+      "status": 200
+    },
+    "H10": {
+      "eligible": true,
+      "success": true,
+      "status": 200
+    },
+    "H11": {
+      "eligible": true,
+      "success": true,
+      "status": 200
+    },
+    "H12": {
+      "eligible": true,
+      "success": true,
+      "status": 200
+    }
+  }
+}

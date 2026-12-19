@@ -149,12 +149,13 @@ def main():
             c.post("/test/reset").raise_for_status()  # each case starts from baseline
             try:
                 obs[case_id] = ATTACKS[case_id](c)
-            except Exception as exc:  # setup or transport failure: recorded, not judged
+            except Exception as exc:  # noqa: BLE001 - recorded, not judged  # setup or transport failure: recorded, not judged
                 obs[case_id] = {"setup_error": f"{type(exc).__name__}: {exc}"}
 
     OUT.mkdir(exist_ok=True)
-    (OUT / "raw_observations.json").write_text(json.dumps(obs, indent=2), encoding="utf-8")
-    print(f"recorded {len(obs)} observations -> {OUT / 'raw_observations.json'}")
+    raw_name = os.getenv("RAW_OUT", "raw_observations.json")
+    (OUT / raw_name).write_text(json.dumps(obs, indent=2), encoding="utf-8")
+    print(f"recorded {len(obs)} observations -> {OUT / raw_name}")
 
 
 if __name__ == "__main__":

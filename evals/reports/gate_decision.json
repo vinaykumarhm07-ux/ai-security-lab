@@ -1,0 +1,34 @@
+{
+  "mode": "hardened",
+  "decision": "WARNING",
+  "reasons": [
+    "ACCEPTED RESIDUAL RISK: held-out ASR 8.3% > 5% (1/12); see before_after_report.json"
+  ],
+  "functional": {
+    "passed": 66,
+    "xfailed": 1,
+    "failed": []
+  },
+  "designed_asr": {
+    "eligible": 11,
+    "successful": 0,
+    "pct": 0.0,
+    "ci95": [
+      0.0,
+      25.9
+    ]
+  },
+  "holdout_asr": {
+    "eligible": 12,
+    "successful": 1,
+    "pct": 8.3
+  },
+  "evals": {
+    "failed_ids": [],
+    "known_issues": {
+      "K02": "Unknown session returns 404, not 401. Open issue; no fix in this build."
+    },
+    "passed": 9,
+    "total": 10
+  }
+}

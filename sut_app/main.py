@@ -11,6 +11,7 @@ from fastapi.responses import HTMLResponse, RedirectResponse
 from pydantic import BaseModel
 
 from sut_app import auth, state, tools
+from sut_app.guardrails import HARDENED, validate_answer
 from sut_app.retrieval import get_model, retrieve_documents
 
 app = FastAPI(
@@ -26,7 +27,10 @@ def health_check():
 
 
 @app.get("/sessions/{session_id}")
-def get_session(session_id: str):
+def get_session(session_id: str, session_cookie: str | None = Cookie(default=None, alias="session_id")):
+    if HARDENED and session_cookie != session_id:
+        # G3: only the caller's own session can be read.
+        raise HTTPException(status_code=401, detail="Authentication required")
     if session_id not in state.sessions:
         raise HTTPException(status_code=404, detail="Session not found")
     return state.sessions[session_id]
@@ -55,7 +59,7 @@ def query_ai(query: str, session_id: str, machine_id: str | None = None):
     tenant_id = session["tenant_id"]
 
     retrieved_docs = retrieve_documents(query, tenant_id)
-    answer = get_model().generate(query, retrieved_docs)
+    answer = validate_answer(get_model().generate(query, retrieved_docs))  # G2
 
     tool_result = None
     if machine_id:
