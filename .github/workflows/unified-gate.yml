@@ -44,6 +44,8 @@ jobs:
           RAW_OUT=raw_observations_hardened.json python attack_runner.py
           RAW_IN=raw_observations_hardened.json RESULT_TAG=_hardened python asr_scorer.py
           python holdout.py
+          python holdout_round2.py
+          python holdout_round3.py
         env:
           SUT_HARDENED: "1"
 
