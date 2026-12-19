@@ -7,7 +7,8 @@ A small, intentionally vulnerable AI application used to practise QA automation,
 ## What's here now
 - **QA automation (Days 1–4):** 67 tests across API, contracts, auth, UI and state isolation (65 pass, 2 documented expected failures). Synthetic data factories, per-test isolation, state reset, parallel runs, traces and screenshots on failure, and JUnit, HTML and JSON reports.
 - **Verified findings:** an unauthenticated session read on `/sessions/{id}` (BOLA), a 200 status returned for failed logins, and a seeded cross-user session bug proven by a fail-first test.
-- **Not built yet:** CI gate, red-team harness, attack success rate measurement, evaluation suite.
+- **Red-team baseline (Sprint 2):** 11 attack cases; 2 of 11 eligible attacks succeeded (18.2%, 95% CI 5.1-47.7%); release decision BLOCK. Details in [redteam/](redteam/threat_model.md).
+- **Not built yet:** evaluation suite and guardrails (Sprint 3), before-and-after results, a PyRIT assessment, and a larger attack dataset.
 
 ## Case studies
 - [Cross-user session bug (fail-first)](docs/case-studies/01-cross-user-session.md)
