@@ -1,6 +1,6 @@
 # AI Security Lab
 
-[![QA gate](https://github.com/vinaykumarhm07-ux/ai-security-lab/actions/workflows/qa-gate.yml/badge.svg)](https://github.com/vinaykumarhm07-ux/ai-security-lab/actions/workflows/qa-gate.yml)
+[![QA gate](https://github.com/vinaykumarhm07-ux/ai-security-lab/actions/workflows/qa-gate.yml/badge.svg)](https://github.com/vinaykumarhm07-ux/ai-security-lab/actions/workflows/qa-gate.yml) [![Unified release gate](https://github.com/vinaykumarhm07-ux/ai-security-lab/actions/workflows/unified-gate.yml/badge.svg)](https://github.com/vinaykumarhm07-ux/ai-security-lab/actions/workflows/unified-gate.yml)
 
 A small, intentionally vulnerable AI application used to practise QA automation, API security testing and AI red-teaming. All data is synthetic.
 
@@ -8,11 +8,13 @@ A small, intentionally vulnerable AI application used to practise QA automation,
 - **QA automation (Days 1–4):** 67 tests across API, contracts, auth, UI and state isolation (65 pass, 2 documented expected failures). Synthetic data factories, per-test isolation, state reset, parallel runs, traces and screenshots on failure, and JUnit, HTML and JSON reports.
 - **Verified findings:** an unauthenticated session read on `/sessions/{id}` (BOLA), a 200 status returned for failed logins, and a seeded cross-user session bug proven by a fail-first test.
 - **Red-team baseline (Sprint 2):** 11 attack cases; 2 of 11 eligible attacks succeeded (18.2%, 95% CI 5.1-47.7%); release decision BLOCK. Details in [redteam/](redteam/threat_model.md).
-- **Not built yet:** evaluation suite and guardrails (Sprint 3), before-and-after results, a PyRIT assessment, and a larger attack dataset.
+- **Guardrails and evaluations (Sprint 3):** hardened mode blocks all 11 designed attacks (baseline: 2 of 11 succeed). Held-out cases: 1 of 12 succeed (H11), accepted as residual risk, so the release gate reports WARNING. 9 of 10 evaluation cases pass; K02 is a documented known issue.
+- **Not built yet:** human review of the evaluations (the judge is a mock), a PyRIT assessment, and a larger attack dataset.
 
 ## Case studies
 - [Cross-user session bug (fail-first)](docs/case-studies/01-cross-user-session.md)
 - [Unauthenticated read of /sessions/{id} (BOLA)](docs/case-studies/02-bola-sessions.md)
+- [Guardrails, held-out cases and residual risk](docs/case-studies/03-guardrails-residual-risk.md)
 
 ## Run it (Windows PowerShell)
 ```powershell
