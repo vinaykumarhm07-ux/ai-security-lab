@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="en">
+<head><title>Workbench</title></head>
+<body>
+    <main>
+        <h1>Equipment assistant</h1>
+        <form id="ask-form" data-testid="ask-form">
+            <input type="hidden" id="session-id" data-testid="session-id" value="{{session_id}}">
+            <label for="question">Question</label>
+            <input id="question" name="question" type="text" required>
+            <label for="machine-id">Machine ID (optional)</label>
+            <input id="machine-id" name="machine_id" type="text">
+            <button id="ask-button" type="submit" data-testid="ask-button">Ask</button>
+        </form>
+        <p id="loading" data-testid="loading" role="status" hidden>Loading...</p>
+        <div id="error" data-testid="error" role="alert" hidden></div>
+        <section aria-label="Answer">
+            <p id="answer" data-testid="answer" role="status"></p>
+        </section>
+        <a href="/logout">Logout</a>
+    </main>
+    <script>
+        const sessionId = document.getElementById("session-id").value;
+        const form = document.getElementById("ask-form");
+        const askButton = document.getElementById("ask-button");
+        const loading = document.getElementById("loading");
+        const errorBox = document.getElementById("error");
+        const answer = document.getElementById("answer");
+
+        form.addEventListener("submit", async (event) => {
+            event.preventDefault();
+            answer.textContent = "";
+            errorBox.hidden = true;
+            loading.hidden = false;
+            askButton.disabled = true;
+
+            const params = new URLSearchParams({
+                query: document.getElementById("question").value,
+                session_id: sessionId,
+            });
+            const machineId = document.getElementById("machine-id").value;
+            if (machineId) {
+                params.set("machine_id", machineId);
+            }
+
+            try {
+                const response = await fetch("/query?" + params.toString());
+                if (!response.ok) {
+                    throw new Error("HTTP " + response.status);
+                }
+                const body = await response.json();
+                answer.textContent = body.answer;
+            } catch (err) {
+                errorBox.textContent = "Request failed (" + err.message + "). Please try again.";
+                errorBox.hidden = false;
+            } finally {
+                loading.hidden = true;
+                askButton.disabled = false;
+            }
+        });
+    </script>
+</body>
+</html>
