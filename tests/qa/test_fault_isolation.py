@@ -7,6 +7,7 @@ import pytest
 from factories import SUT_URL, login_session_id
 
 
+@pytest.mark.security
 def test_api_spec_lists_no_fault_route():
     r = httpx.get(f"{SUT_URL}/openapi.json", timeout=5)
     assert r.status_code == 200
@@ -25,11 +26,13 @@ def test_api_spec_lists_no_fault_route():
         ("GET", "/faults"),
     ],
 )
+@pytest.mark.security
 def test_no_fault_endpoint_exists(method, path):
     r = httpx.request(method, f"{SUT_URL}{path}", json={"fault": "shared_session"}, timeout=5)
     assert r.status_code == 404
 
 
+@pytest.mark.security
 def test_query_string_cannot_switch_the_fault_on(factory):
     tenant = factory.tenant("nofault")
     user_a = factory.user(tenant, "nofault_a")

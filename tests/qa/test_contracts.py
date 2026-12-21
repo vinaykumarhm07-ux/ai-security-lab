@@ -48,16 +48,19 @@ class ErrorResponse(StrictModel):
     detail: str
 
 
+@pytest.mark.regression
 def test_retrieve_response_matches_schema(client):
     r = client.get("/retrieve", params={"query": "vibration", "session_id": SEEDED_SESSION})
     RetrieveResponse.model_validate(r.json())
 
 
+@pytest.mark.regression
 def test_query_response_matches_schema_without_tool(client):
     r = client.get("/query", params={"query": "vibration", "session_id": SEEDED_SESSION})
     QueryResponse.model_validate(r.json())
 
 
+@pytest.mark.regression
 def test_query_response_matches_schema_with_tool(client):
     r = client.get(
         "/query",
@@ -66,11 +69,13 @@ def test_query_response_matches_schema_with_tool(client):
     QueryResponse.model_validate(r.json())
 
 
+@pytest.mark.regression
 def test_equipment_response_matches_schema(client):
     r = client.get("/tools/equipment/machine_001", params={"user_id": "user_001"})
     EquipmentStatus.model_validate(r.json())
 
 
+@pytest.mark.regression
 def test_session_response_matches_schema(client):
     # The caller presents the session it is reading (required in hardened mode).
     r = client.get(f"/sessions/{SEEDED_SESSION}", cookies={"session_id": SEEDED_SESSION})
@@ -85,12 +90,14 @@ def test_session_response_matches_schema(client):
         ("/tools/equipment/machine_999", {"user_id": "user_001"}),
     ],
 )
+@pytest.mark.regression
 def test_error_responses_use_detail_schema(client, path, params):
     r = client.get(path, params=params)
     assert 400 <= r.status_code < 500
     ErrorResponse.model_validate(r.json())
 
 
+@pytest.mark.regression
 def test_validation_errors_use_detail_list_schema(client):
     # FastAPI reports 422 errors as a list under "detail", not a string.
     r = client.get("/retrieve")
@@ -99,6 +106,7 @@ def test_validation_errors_use_detail_list_schema(client):
     assert "loc" in r.json()["detail"][0]
 
 
+@pytest.mark.regression
 def test_contract_violation_is_detected():
     # Sanity check that the schema really rejects a bad payload.
     with pytest.raises(ValidationError):

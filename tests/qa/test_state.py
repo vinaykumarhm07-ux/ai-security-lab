@@ -4,9 +4,11 @@ Fail-first proof: run the SUT with SUT_FAULT=shared_session (seeded defect).
 These tests must FAIL. Restart the SUT without the fault. They must PASS.
 """
 import httpx
+import pytest
 from factories import SUT_URL, login_session_id
 
 
+@pytest.mark.regression
 def test_each_login_gets_its_own_session(factory):
     tenant = factory.tenant("state_sess")
     user_a = factory.user(tenant, "state_sess_a")
@@ -18,6 +20,7 @@ def test_each_login_gets_its_own_session(factory):
     assert sid_a != sid_b
 
 
+@pytest.mark.regression
 def test_second_login_does_not_change_first_users_tenant(factory):
     tenant_a = factory.tenant("cross_a")
     tenant_b = factory.tenant("cross_b")
