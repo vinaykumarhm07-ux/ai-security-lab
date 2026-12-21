@@ -111,7 +111,7 @@ def workbench_page(session_id: str | None = Cookie(default=None)):
     session = state.sessions.get(session_id) if session_id else None
     if session is None or not session["active"]:
         return RedirectResponse("/login", status_code=303)
-    page = _load_template("workbench.html").replace("{{session_id}}", html.escape(session_id))
+    page = _load_template("workbench.html").replace("{{session_id}}", html.escape(session_id or ""))
     return HTMLResponse(page)
 
 

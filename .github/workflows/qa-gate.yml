@@ -8,7 +8,7 @@ on:
 jobs:
   qa:
     runs-on: ubuntu-latest
-    timeout-minutes: 20
+    timeout-minutes: 15
     steps:
       - uses: actions/checkout@v4
 
@@ -24,24 +24,27 @@ jobs:
       - name: Lint
         run: python -m ruff check sut_app tests/qa
 
-      - name: Start SUT (test mode, mock model)
+      - name: Type check
+        run: python -m mypy
+
+      - name: Start SUT in test mode
         env:
           SUT_TEST_MODE: "1"
         run: |
           nohup python -m uvicorn sut_app.main:app --port 8000 > sut.log 2>&1 &
           curl --retry 20 --retry-connrefused --retry-delay 1 -sf http://localhost:8000/health
 
-      - name: Functional tests (parallel)
+      - name: Run tests (parallel)
         run: python -m pytest -m "not serial" -n 3
 
-      - name: Functional tests (serial)
+      - name: Run tests (serial)
         run: python -m pytest -m serial
 
-      - name: Upload reports and traces
+      - name: Upload reports
         if: always()
         uses: actions/upload-artifact@v4
         with:
-          name: qa-gate-reports
+          name: qa-reports
           path: |
             reports/
             sut.log

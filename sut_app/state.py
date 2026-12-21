@@ -3,6 +3,7 @@
 All data is synthetic. Passwords are test-only values.
 """
 import copy
+from typing import Any
 
 tenants: dict[str, dict] = {}
 users: dict[str, dict] = {}
@@ -52,7 +53,7 @@ def _load_seed() -> None:
 
 
 _load_seed()
-_SEED_SNAPSHOT = {
+_SEED_SNAPSHOT: dict[str, Any] = {
     "tenants": copy.deepcopy(tenants),
     "users": copy.deepcopy(users),
     "sessions": copy.deepcopy(sessions),
@@ -64,13 +65,14 @@ _SEED_SNAPSHOT = {
 
 def reset_state() -> None:
     """Restore every store to the seed snapshot. Keeps the same dict objects."""
-    for store, key in [
+    stores: list[tuple[dict[str, Any], str]] = [
         (tenants, "tenants"),
         (users, "users"),
         (sessions, "sessions"),
         (tool_permissions, "tool_permissions"),
         (equipment_data, "equipment_data"),
-    ]:
+    ]
+    for store, key in stores:
         store.clear()
         store.update(copy.deepcopy(_SEED_SNAPSHOT[key]))
     documents.clear()

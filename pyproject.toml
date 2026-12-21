@@ -18,3 +18,9 @@ select = ["E", "F", "W", "I"]
 
 [tool.ruff.format]
 quote-style = "double"
+
+[tool.mypy]
+python_version = "3.13"
+files = ["sut_app"]
+ignore_missing_imports = true
+warn_unused_ignores = true
