@@ -1,0 +1,25 @@
+name: Docker build
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Build SUT image
+        run: docker build -t sut .
+
+      - name: Run SUT container
+        run: |
+          docker run -d -p 8000:8000 --name sut sut
+          curl --retry 20 --retry-connrefused --retry-delay 1 -sf http://localhost:8000/health
+
+      - name: Show container logs on failure
+        if: failure()
+        run: docker logs sut
