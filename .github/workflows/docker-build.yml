@@ -18,7 +18,7 @@ jobs:
       - name: Run SUT container
         run: |
           docker run -d -p 8000:8000 --name sut sut
-          curl --retry 20 --retry-connrefused --retry-delay 1 -sf http://localhost:8000/health
+          curl --retry 20 --retry-connrefused --retry-all-errors --retry-delay 1 -sf http://localhost:8000/health
 
       - name: Show container logs on failure
         if: failure()
