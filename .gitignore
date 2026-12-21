@@ -4,6 +4,7 @@ __pycache__/
 .pytest_cache/
 reports/
 test-results/
+.ruff_cache/
 sut_out.log
 sut_err.log
 .env

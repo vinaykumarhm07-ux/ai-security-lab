@@ -24,6 +24,16 @@ uvicorn sut_app.main:app --port 8000
 ```
 In a second window: `./run_qa.ps1`
 
+Lint (same check as the CI gate): `python -m ruff check sut_app tests/qa`
+
+Test markers (see `pytest.ini`):
+- `smoke`: fast critical-path checks
+- `regression`: broader functional checks
+- `security`: authorization and isolation checks
+- `serial`: changes global SUT state; run alone with `-m serial`
+
+Copy `.env.example` to `.env` for local settings. It holds placeholders only.
+
 ## Limits
 - The app is synthetic and in memory. Tests assume a local server on port 8000.
 - The mock model is the only model. No live model or API keys are used.
