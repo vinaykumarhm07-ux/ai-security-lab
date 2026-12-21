@@ -15,6 +15,9 @@ select = ["E", "F", "W", "I"]
 # One long xfail reason string in test_auth.py; exempt rather than edit the test.
 [tool.ruff.lint.per-file-ignores]
 "tests/qa/test_auth.py" = ["E501"]
+# Research scripts predate this config: exempt them rather than reformat (keeps Unified gate lint green).
+"evals/*" = ["E501", "E702"]
+"redteam/*" = ["E501", "E702"]
 
 [tool.ruff.format]
 quote-style = "double"
