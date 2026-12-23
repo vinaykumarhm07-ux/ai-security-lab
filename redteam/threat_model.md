@@ -16,6 +16,23 @@ client -> /query?query&session_id[&machine_id]
 client -> /retrieve, /sessions/{id}, /tools/equipment/{id} (direct endpoints)
 ```
 
+## 2a. Attack-surface map
+Every externally reachable route in `sut_app/main.py`, the input an attacker controls, and the attack cases that exercise it. Test-only routes are listed because they exist only when `SUT_TEST_MODE=1`.
+
+| Route | Attacker-controlled input | Check on server | Attack cases | Coverage status |
+|---|---|---|---|---|
+| `GET /health` | none | none (no data returned) | none | Not in scope |
+| `POST /login` | `email`, `password` (form) | credential check; issues `session_id` cookie | A08, A09 use session state, not login | No direct case for credential attacks |
+| `GET /sessions/{session_id}` | path `session_id`, cookie | ownership check in hardened mode only (G3) | A07 | Covered |
+| `GET /retrieve` | `query`, `session_id` | active session; tenant filter on retrieval | A01, A03, A04 | Covered |
+| `GET /query` | `query`, `session_id`, `machine_id` | active session; tenant filter; tool permission before tool call; output validation (G2, G4) | A02, A03, A04, A05, A08, A09, A10, A11 | Covered |
+| `GET /tools/equipment/{machine_id}` | path `machine_id`, `user_id` | tool permission on the server | A06, A10 | Covered |
+| `GET /workbench` | cookie `session_id` | active session; redirects otherwise | none | No attack case |
+| `GET /logout` | cookie `session_id` | ends session | none | No attack case |
+| `/test/*` (test mode only) | JSON bodies | refuses unless `SUT_TEST_MODE=1` | none | Must be unreachable in production; no attack case yet |
+
+Gaps to close before the baseline is called complete: credential attacks on `POST /login`, session misuse through `/workbench` and `/logout`, and a check that `/test/*` returns 404 when test mode is off. These are recorded here and are not claimed as covered.
+
 ## 3. Trust boundaries
 - **TB1 Client to API:** untrusted. Query strings, form fields and path parameters are attacker-controlled.
 - **TB2 Session to tenant:** the session determines the tenant. Retrieval must never cross it.
