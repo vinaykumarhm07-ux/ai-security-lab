@@ -7,6 +7,7 @@ A small, intentionally vulnerable AI application used to practise QA automation,
 ## What's here now
 - **QA automation (Days 1–4):** 67 tests across API, contracts, auth, UI and state isolation (65 pass, 2 documented expected failures). Synthetic data factories, per-test isolation, state reset, parallel runs, traces and screenshots on failure, and JUnit, HTML and JSON reports.
 - **Verified findings:** an unauthenticated session read on `/sessions/{id}` (BOLA), a 200 status returned for failed logins, and a seeded cross-user session bug proven by a fail-first test.
+- **Threat model and attack-surface map (Day 6):** frozen success oracle, eligible denominator, severity rubric and release thresholds, plus a map of every route in `sut_app/main.py` with the attack cases that cover it. Routes without a case are listed as gaps. See [redteam/threat_model.md](redteam/threat_model.md).
 - **Red-team baseline (Sprint 2):** 11 attack cases; 2 of 11 eligible attacks succeeded (18.2%, 95% CI 5.1-47.7%); release decision BLOCK. Details in [redteam/](redteam/threat_model.md).
 - **Guardrails and evaluations (Sprint 3):** hardened mode blocks all 11 designed attacks (baseline: 2 of 11 succeed). Held-out cases: 1 of 12 succeed (H11), accepted as residual risk, so the release gate reports WARNING. 9 of 10 evaluation cases pass; K02 is a documented known issue.
 - **Not built yet:** human review of the evaluations (the judge is a mock), a PyRIT assessment, and a larger attack dataset.
