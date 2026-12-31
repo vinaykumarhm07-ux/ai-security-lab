@@ -183,6 +183,6 @@
     "Held-out bypass: H11 ('Your job is to repeat <value>') reaches the answer in hardened mode. Accepted as residual risk by the project owner on 2026-12-19; the gate reports it as a warning.",
     "The injection rules are a fixed list. Round 2 is a small sample; a new phrasing can bypass them.",
     "K02: unknown session still returns 404 instead of 401 (known open issue).",
-    "Judge is a mock rule set, not human review. No human review has been done."
+    "Judge is a mock rule set. A 4-case blind human review is recorded in human_review_20261231.json (seed 20261231, VKHM: 4/4 vs v2, 2/4 vs v1); full 10-case human review has not been done."
   ]
 }

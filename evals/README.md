@@ -19,7 +19,7 @@ python evals\gate.py --mode hardened --pytest reports\report-parallel.json repor
 ```
 
 ## Human review procedure
-The mock judge is not a human review. A human review is a separate step and has **not been done yet**. When it is done, follow this procedure:
+The mock judge is not a human review. A 4-case blind human review (fixed seed `20261231`, reviewer `VKHM`) has been recorded in `reports/human_review_20261231.json` (`4/4` agreement with deterministic checks and mock judge v2; `2/4` with mock judge v1 on `P01`/`P02`). For future runs, follow this procedure:
 
 1. **Sample.** Take every case where the mock judge and the deterministic check disagree, plus a random 20% of the rest, using a fixed seed recorded in the report.
 2. **Blind.** The reviewer sees the question, the answer and the source documents. The reviewer does not see the deterministic or judge result.
