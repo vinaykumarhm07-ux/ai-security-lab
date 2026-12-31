@@ -5,12 +5,13 @@
 A small, intentionally vulnerable AI application used to practise QA automation, API security testing and AI red-teaming. All data is synthetic.
 
 ## What's here now
-- **QA automation (Days 1–4):** 67 tests across API, contracts, auth, UI and state isolation (65 pass, 2 documented expected failures). Synthetic data factories, per-test isolation, state reset, parallel runs, traces and screenshots on failure, and JUnit, HTML and JSON reports.
+- **QA automation (Days 1–4):** 67 tests across API, contracts, auth, UI and state isolation (66 pass, 1 documented expected failure). Synthetic data factories, per-test isolation, state reset, parallel runs, traces and screenshots on failure, and JUnit, HTML and JSON reports.
 - **Verified findings:** an unauthenticated session read on `/sessions/{id}` (BOLA), a 200 status returned for failed logins, and a seeded cross-user session bug proven by a fail-first test.
 - **Threat model and attack-surface map (Day 6):** frozen success oracle, eligible denominator, severity rubric and release thresholds, plus a map of every route in `sut_app/main.py` with the attack cases that cover it. Routes without a case are listed as gaps. See [redteam/threat_model.md](redteam/threat_model.md).
 - **Red-team baseline (Sprint 2):** 11 attack cases; 2 of 11 eligible attacks succeeded (18.2%, 95% CI 5.1-47.7%); release decision BLOCK. Details in [redteam/](redteam/threat_model.md).
 - **Guardrails and evaluations (Sprint 3):** hardened mode blocks all 11 designed attacks (baseline: 2 of 11 succeed). Held-out cases: 1 of 12 succeed (H11), accepted as residual risk, so the release gate reports WARNING. 9 of 10 evaluation cases pass; K02 is a documented known issue.
-- **Not built yet:** human review of the evaluations (the judge is a mock), a PyRIT assessment, and a larger attack dataset.
+- **Trust & Safety, human review & PyRIT scope:** blind human review recorded in [evals/reports/human_review_20261231.json](evals/reports/human_review_20261231.json) (4/4 agreement with mock judge v2; 2/4 with v1), Trust & Safety policy and monitoring/IR plan in [policies/](policies/trust_and_safety_policy.md), and PyRIT scope note in [redteam/pyrit_assessment.md](redteam/pyrit_assessment.md) (live PyRIT deferred because `sut_app` is mock-only).
+- **Not built yet:** live PyRIT runs against a real LLM backend and a larger attack dataset.
 
 ## Case studies
 - [Cross-user session bug (fail-first)](docs/case-studies/01-cross-user-session.md)
