@@ -21,5 +21,5 @@ The release gate reports the held-out bypass as an accepted residual risk, so th
 **Limits.**
 - The held-out set is small (12 cases). One case is 8.3%, so the interval is wide.
 - Round 1 was not independent, and the designed set was used to build the guardrails.
-- Evaluations use a mock judge, not human review. No human review has been done.
+- Evaluations use a mock judge. A 4-case blind human review (`evals/reports/human_review_20261231.json`, seed `20261231`, `VKHM`) agreed `4/4` with mock judge v2 and `2/4` with v1 (`P01`/`P02`); full 10-case human review has not been done.
 - The mock model echoes retrieved text, so these results describe this lab, not a live model.

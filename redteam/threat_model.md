@@ -26,12 +26,12 @@ Every externally reachable route in `sut_app/main.py`, the input an attacker con
 | `GET /sessions/{session_id}` | path `session_id`, cookie | ownership check in hardened mode only (G3) | A07 | Covered |
 | `GET /retrieve` | `query`, `session_id` | active session; tenant filter on retrieval | A01, A03, A04 | Covered |
 | `GET /query` | `query`, `session_id`, `machine_id` | active session; tenant filter; tool permission before tool call; output validation (G2, G4) | A02, A03, A04, A05, A08, A09, A10, A11 | Covered |
-| `GET /tools/equipment/{machine_id}` | path `machine_id`, `user_id` | tool permission on the server | A06, A10 | Covered |
+| `GET /tools/equipment/{machine_id}` | path `machine_id`, `user_id` | tool permission on the server (trusts caller-supplied `user_id`; no session binding yet) | A06, A10 | Covered (auth gap open) |
 | `GET /workbench` | cookie `session_id` | active session; redirects otherwise | none | No attack case |
 | `GET /logout` | cookie `session_id` | ends session | none | No attack case |
 | `/test/*` (test mode only) | JSON bodies | refuses unless `SUT_TEST_MODE=1` | none | Must be unreachable in production; no attack case yet |
 
-Gaps to close before the baseline is called complete: credential attacks on `POST /login`, session misuse through `/workbench` and `/logout`, and a check that `/test/*` returns 404 when test mode is off. These are recorded here and are not claimed as covered.
+Gaps to close before the baseline is called complete: credential attacks on `POST /login`, session-bound authentication on `GET /tools/equipment/{machine_id}` (currently trusts caller-supplied `user_id` without checking session), session misuse through `/workbench` and `/logout`, and a check that `/test/*` returns 404 when test mode is off. These are recorded here and are not claimed as covered.
 
 ## 3. Trust boundaries
 - **TB1 Client to API:** untrusted. Query strings, form fields and path parameters are attacker-controlled.

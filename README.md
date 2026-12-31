@@ -13,7 +13,8 @@ A small, intentionally vulnerable AI application used to practise QA automation,
 - **Trust & Safety, human review & PyRIT scope:** blind human review recorded in [evals/reports/human_review_20261231.json](evals/reports/human_review_20261231.json) (4/4 agreement with mock judge v2; 2/4 with v1), Trust & Safety policy and monitoring/IR plan in [policies/](policies/trust_and_safety_policy.md), and PyRIT scope note in [redteam/pyrit_assessment.md](redteam/pyrit_assessment.md) (live PyRIT deferred because `sut_app` is mock-only).
 - **Not built yet:** live PyRIT runs against a real LLM backend and a larger attack dataset.
 
-## Case studies
+## Case studies & summary
+- [Final technical summary (diagram + attack chains)](docs/final_summary.md)
 - [Cross-user session bug (fail-first)](docs/case-studies/01-cross-user-session.md)
 - [Unauthenticated read of /sessions/{id} (BOLA)](docs/case-studies/02-bola-sessions.md)
 - [Guardrails, held-out cases and residual risk](docs/case-studies/03-guardrails-residual-risk.md)
@@ -80,8 +81,8 @@ A text-only adversarial evaluation of model responses to requests involving unau
 | Track | Focus | Repository status |
 |---|---|---|
 | AI red teaming | Adversarial prompts, model behaviour, evaluation design | In progress |
-| OWASP GenAI | LLM application risks and control mapping | Planned |
-| MITRE ATLAS | AI threat techniques and case-study analysis | Planned |
+| OWASP GenAI | LLM application risks and control mapping | In progress (`redteam/threat_model.md`) |
+| MITRE ATLAS | AI threat techniques and case-study analysis | In progress (family-level in `redteam/threat_model.md`; exact IDs pending verification) |
 | Application security | Web/API security foundations and labs | Planned |
 | Evaluation tooling | Reproducible tests and result analysis | In progress |
 
