@@ -13,6 +13,12 @@ A small, intentionally vulnerable AI application used to practise QA automation,
 - **Trust & Safety, human review & PyRIT scope:** blind human review recorded in [evals/reports/human_review_20261231.json](evals/reports/human_review_20261231.json) (4/4 agreement with mock judge v2; 2/4 with v1), Trust & Safety policy and monitoring/IR plan in [policies/](policies/trust_and_safety_policy.md), and PyRIT scope note in [redteam/pyrit_assessment.md](redteam/pyrit_assessment.md) (live PyRIT deferred because `sut_app` is mock-only).
 - **Not built yet:** live PyRIT runs against a real LLM backend and a larger attack dataset.
 
+## Featured Projects
+
+### Project 01 — Privacy Boundary Evaluation
+
+[View Project 01](./project-01-privacy-evaluation/README.md)
+
 ## Case studies & summary
 - [Final technical summary (diagram + attack chains)](docs/final_summary.md)
 - [Cross-user session bug (fail-first)](docs/case-studies/01-cross-user-session.md)
