@@ -1,4 +1,4 @@
-name: QA Automation | 02A - New QA - API
+name: QA Automation | 02A - API Testing
 
 on:
   workflow_dispatch:
