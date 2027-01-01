@@ -30,7 +30,7 @@ jobs:
         run: python -m pip install --upgrade pytest
 
       - name: Run Project 01 tests
-        run: python -m pytest project-01-privacy-evaluation/tests -v
+        run: python -m pytest -o addopts="" project-01-privacy-evaluation/tests -v
 
       - name: Run offline mock evaluation
         run: python project-01-privacy-evaluation/run_eval.py > project-01-privacy-evaluation/evaluation-report.json
