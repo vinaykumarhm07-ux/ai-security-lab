@@ -1,4 +1,4 @@
-name: AI Security - Excessive Agency Evaluation
+name: AI Evaluation | 01 - Excessive Agency - 172 Prompts
 
 on:
   workflow_dispatch:
