@@ -1,4 +1,4 @@
-name: Legacy combined QA gate
+name: QA Automation | 01 - Legacy QA
 
 on:
   workflow_dispatch:
