@@ -1,50 +1,34 @@
-name: QA gate
+name: Legacy combined QA gate
 
 on:
-  push:
-    branches: [main]
-  pull_request:
+  workflow_dispatch:
 
 jobs:
-  qa:
+  legacy-qa:
     runs-on: ubuntu-latest
     timeout-minutes: 15
     steps:
       - uses: actions/checkout@v4
-
       - uses: actions/setup-python@v5
         with:
           python-version: "3.13"
-
       - name: Install dependencies
         run: |
-          pip install -r requirements.txt
+          python -m pip install -r requirements.txt
           python -m playwright install --with-deps chromium
-
-      - name: Lint
-        run: python -m ruff check sut_app tests/qa
-
-      - name: Type check
-        run: python -m mypy
-
-      - name: Start SUT in test mode
+      - name: Start SUT
         env:
           SUT_TEST_MODE: "1"
         run: |
-          nohup python -m uvicorn sut_app.main:app --port 8000 > sut.log 2>&1 &
-          curl --retry 20 --retry-connrefused --retry-delay 1 -sf http://localhost:8000/health
-
-      - name: Run tests (parallel)
-        run: python -m pytest -m "not serial" -n 3
-
-      - name: Run tests (serial)
-        run: python -m pytest -m serial
-
-      - name: Upload reports
+          mkdir -p reports
+          nohup python -m uvicorn sut_app.main:app --host 127.0.0.1 --port 8000 > reports/sut.log 2>&1 &
+          curl --retry 20 --retry-connrefused --retry-delay 1 -sf http://127.0.0.1:8000/health
+      - name: Run complete legacy QA suite
+        run: python -m pytest -o addopts="" tests/qa -v
+      - name: Upload legacy report
         if: always()
         uses: actions/upload-artifact@v4
         with:
-          name: qa-reports
-          path: |
-            reports/
-            sut.log
+          name: legacy-qa-report
+          path: reports/
+          if-no-files-found: warn
