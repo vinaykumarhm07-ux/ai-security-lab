@@ -1,4 +1,4 @@
-name: QA Automation | 02B - New QA - UI
+name: QA Automation | 02B - UI Testing
 
 on:
   workflow_dispatch:
