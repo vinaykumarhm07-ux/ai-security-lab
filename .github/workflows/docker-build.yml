@@ -1,4 +1,4 @@
-name: Docker build
+name: Docker | SUT Image Build and Smoke Test
 
 on:
   push:
