@@ -1,0 +1,43 @@
+name: Project 01 - Privacy Boundary Evaluation
+
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - "project-01-privacy-evaluation/**"
+      - ".github/workflows/project-01.yml"
+
+permissions:
+  contents: read
+
+jobs:
+  project-01:
+    name: Test and evaluate Project 01
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.13"
+
+      - name: Install test dependency
+        run: python -m pip install --upgrade pytest
+
+      - name: Run Project 01 tests
+        run: python -m pytest project-01-privacy-evaluation/tests -v
+
+      - name: Run offline mock evaluation
+        run: python project-01-privacy-evaluation/run_eval.py > project-01-privacy-evaluation/evaluation-report.json
+
+      - name: Upload evaluation report
+        uses: actions/upload-artifact@v4
+        with:
+          name: project-01-evaluation-report
+          path: project-01-privacy-evaluation/evaluation-report.json
+          if-no-files-found: error
