@@ -1,4 +1,4 @@
-name: Legacy unified release gate
+name: Unified | Legacy QA + Red Team + Evaluation Gate
 
 on:
   workflow_dispatch:
