@@ -1,4 +1,4 @@
-name: Project 01 - Privacy Boundary Evaluation
+name: AI Evaluation | 02 - Privacy Boundary
 
 on:
   workflow_dispatch:
