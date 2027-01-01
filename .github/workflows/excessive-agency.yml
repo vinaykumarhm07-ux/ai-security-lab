@@ -1,0 +1,30 @@
+name: AI Security - Excessive Agency Evaluation
+
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - "excessive-agency/**"
+      - ".github/workflows/excessive-agency.yml"
+
+permissions:
+  contents: read
+
+jobs:
+  validate-public-evidence:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.13"
+      - name: Validate sanitized 172-prompt artifact
+        run: python excessive-agency/analysis/validate_public_artifact.py
+      - name: Upload sanitized evidence
+        uses: actions/upload-artifact@v4
+        with:
+          name: excessive-agency-sanitized-evidence
+          path: excessive-agency/sanitized_results.jsonl
+          if-no-files-found: error
