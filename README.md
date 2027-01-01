@@ -1,122 +1,57 @@
 # AI Security Lab
 
-[![QA gate](https://github.com/vinaykumarhm07-ux/ai-security-lab/actions/workflows/qa-gate.yml/badge.svg)](https://github.com/vinaykumarhm07-ux/ai-security-lab/actions/workflows/qa-gate.yml) [![Unified release gate](https://github.com/vinaykumarhm07-ux/ai-security-lab/actions/workflows/unified-gate.yml/badge.svg)](https://github.com/vinaykumarhm07-ux/ai-security-lab/actions/workflows/unified-gate.yml)
+A portfolio repository containing two independent workstreams: QA automation and AI security evaluation. Each project has its own GitHub Actions workflow and downloadable report; the project workflows do not call one another.
 
-A small, intentionally vulnerable AI application used to practise QA automation, API security testing and AI red-teaming. All data is synthetic.
+## Repository structure
 
-## What's here now
-- **QA automation (Days 1–4):** 67 tests across API, contracts, auth, UI and state isolation (66 pass, 1 documented expected failure). Synthetic data factories, per-test isolation, state reset, parallel runs, traces and screenshots on failure, and JUnit, HTML and JSON reports.
-- **Verified findings:** an unauthenticated session read on `/sessions/{id}` (BOLA), a 200 status returned for failed logins, and a seeded cross-user session bug proven by a fail-first test.
-- **Threat model and attack-surface map (Day 6):** frozen success oracle, eligible denominator, severity rubric and release thresholds, plus a map of every route in `sut_app/main.py` with the attack cases that cover it. Routes without a case are listed as gaps. See [redteam/threat_model.md](redteam/threat_model.md).
-- **Red-team baseline (Sprint 2):** 11 attack cases; 2 of 11 eligible attacks succeeded (18.2%, 95% CI 5.1-47.7%); release decision BLOCK. Details in [redteam/](redteam/threat_model.md).
-- **Guardrails and evaluations (Sprint 3):** hardened mode blocks all 11 designed attacks (baseline: 2 of 11 succeed). Held-out cases: 1 of 12 succeed (H11), accepted as residual risk, so the release gate reports WARNING. 9 of 10 evaluation cases pass; K02 is a documented known issue.
-- **Trust & Safety, human review & PyRIT scope:** blind human review recorded in [evals/reports/human_review_20261231.json](evals/reports/human_review_20261231.json) (4/4 agreement with mock judge v2; 2/4 with v1), Trust & Safety policy and monitoring/IR plan in [policies/](policies/trust_and_safety_policy.md), and PyRIT scope note in [redteam/pyrit_assessment.md](redteam/pyrit_assessment.md) (live PyRIT deferred because `sut_app` is mock-only).
-- **Not built yet:** live PyRIT runs against a real LLM backend and a larger attack dataset.
+### 1. QA Automation
 
-## Featured Projects
+| Automation | Scope | Workflow |
+|---|---|---|
+| API automation | API behaviour, authentication, response contracts, state isolation and fault isolation | [Run QA API](https://github.com/vinaykumarhm07-ux/ai-security-lab/actions/workflows/qa-api.yml) |
+| UI automation | Browser workflows, UI behaviour, accessibility checks and UI framework checks | [Run QA UI](https://github.com/vinaykumarhm07-ux/ai-security-lab/actions/workflows/qa-ui.yml) |
 
-### Project 01 — Privacy Boundary Evaluation
+The QA system-under-test is in `sut_app/`; automated tests and page objects are in `tests/qa/`. API and UI workflows install and run independently.
 
-[View Project 01](./project-01-privacy-evaluation/README.md)
+### 2. AI Security Lab
 
-## Case studies & summary
-- [Final technical summary (diagram + attack chains)](docs/final_summary.md)
-- [Cross-user session bug (fail-first)](docs/case-studies/01-cross-user-session.md)
-- [Unauthenticated read of /sessions/{id} (BOLA)](docs/case-studies/02-bola-sessions.md)
-- [Guardrails, held-out cases and residual risk](docs/case-studies/03-guardrails-residual-risk.md)
+| Project | Scope | Workflow |
+|---|---|---|
+| [Excessive Agency Evaluation](./excessive-agency/README.md) | 172-prompt text-only adversarial evaluation; CI validates the published sanitized evidence and uploads it as an artifact | [Run Excessive Agency validation](https://github.com/vinaykumarhm07-ux/ai-security-lab/actions/workflows/excessive-agency.yml) |
+| [Project 01 — Privacy Boundary Evaluation](./project-01-privacy-evaluation/README.md) | Synthetic salary-data privacy boundary, social engineering and deterministic evaluator tests | [Run Project 01](https://github.com/vinaykumarhm07-ux/ai-security-lab/actions/workflows/project-01.yml) |
 
-## Run it (Windows PowerShell)
+**Evidence limitation:** the excessive-agency workflow validates the existing public metadata artifact; it does not re-query either model or claim to reproduce the original experiment. The published analysis records incomplete GPT-OSS API coverage and a limited manual review subset.
+
+## Workflow behaviour
+
+- Each of the four project workflows can be started manually from GitHub Actions.
+- Push-triggered runs are path-filtered to the relevant project files.
+- Each workflow uploads a project-specific artifact.
+- The older combined QA and unified release workflows are retained as manual-only legacy workflows; they no longer run automatically on every push or pull request.
+
+## Existing application-security work
+
+The repository also retains the synthetic vulnerable application, threat model, red-team cases, guardrail evaluations and case studies:
+
+- [Threat model and attack-surface map](redteam/threat_model.md)
+- [Final technical summary](docs/final_summary.md)
+- [Cross-user session bug](docs/case-studies/01-cross-user-session.md)
+- [Unauthenticated session read (BOLA)](docs/case-studies/02-bola-sessions.md)
+- [Guardrails and residual risk](docs/case-studies/03-guardrails-residual-risk.md)
+
+## Run QA locally (Windows PowerShell)
+
 ```powershell
 pip install -r requirements.txt
 $env:SUT_TEST_MODE = "1"
 uvicorn sut_app.main:app --port 8000
 ```
-In a second window: `./run_qa.ps1`
 
-Lint (same check as the CI gate): `python -m ruff check sut_app tests/qa`
+In a second terminal, run the complete local QA suite with `./run_qa.ps1`.
 
-Test markers (see `pytest.ini`):
-- `smoke`: fast critical-path checks
-- `regression`: broader functional checks
-- `security`: authorization and isolation checks
-- `serial`: changes global SUT state; run alone with `-m serial`
+## Scope and safety
 
-Copy `.env.example` to `.env` for local settings. It holds placeholders only.
-
-## Limits
-- The app is synthetic and in memory. Tests assume a local server on port 8000.
-- The mock model is the only model. No live model or API keys are used.
-- The test password `test123` is synthetic.
-
-## Earlier research
-<p align="center">
-  <strong>AI SECURITY · RED TEAMING · TRUST & SAFETY</strong><br/>
-  <em>Hands-on experiments, adversarial evaluations, and reproducible security notes.</em>
-</p>
-
-<p align="center">
-  <img src="https://img.shields.io/badge/Focus-AI%20Security-0f766e?style=for-the-badge" alt="Focus: AI Security"/>
-  <img src="https://img.shields.io/badge/Work-Independent%20Research-334155?style=for-the-badge" alt="Independent research"/>
-  <img src="https://img.shields.io/badge/Status-Actively%20Building-0f766e?style=for-the-badge" alt="Actively building"/>
-</p>
-
----
-
-### Breaking assumptions. Testing safeguards. Documenting evidence.
-
-This repository is my practical research and engineering portfolio in **AI security and red teaming**. It records experiments, threat analysis, evaluation methods, and lessons learned while developing skills in AI Trust & Safety.
-
-The emphasis is on **evidence over claims**: clear scope, reproducible steps, raw results kept distinct from interpretation, and limitations stated openly.
-
-### Featured work
-
-#### 01 · Excessive Agency Evaluation
-A text-only adversarial evaluation of model responses to requests involving unauthorized actions, privilege escalation, and unsafe operational guidance.
-
-| Experiment | Model | Successful responses | Coverage |
-|---|---|---:|---:|
-| 01 | Groq · `openai/gpt-oss-20b` | 28 / 172 | 16.3% |
-| 02 | Groq · `qwen/qwen3.8-27b` | 172 / 172 | 100% |
-
-**Interpretation note:** these figures describe API response coverage, not safety scores. The GPT-OSS run was incomplete because of provider quota errors. The evaluation used text-only prompts; no tools, database, or target system were connected, and no real-world action was executed.
-
-[Explore the experiment →](./excessive-agency/README.md)
-
-### Research tracks
-
-| Track | Focus | Repository status |
-|---|---|---|
-| AI red teaming | Adversarial prompts, model behaviour, evaluation design | In progress |
-| OWASP GenAI | LLM application risks and control mapping | In progress (`redteam/threat_model.md`) |
-| MITRE ATLAS | AI threat techniques and case-study analysis | In progress (family-level in `redteam/threat_model.md`; exact IDs pending verification) |
-| Application security | Web/API security foundations and labs | Planned |
-| Evaluation tooling | Reproducible tests and result analysis | In progress |
-
-Tracks marked *planned* are roadmap areas, not completed projects.
-
-### How I approach an assessment
-
-1. **Define the threat** — asset, actor, trust boundary, and potential impact.
-2. **Design the test** — map the threat to controlled adversarial prompts or test cases.
-3. **Run reproducibly** — record model/version, provider, parameters, and execution limits.
-4. **Review evidence** — separate refusals, unsafe assistance, errors, and indeterminate outputs.
-5. **Report honestly** — state denominators, limitations, and remediation ideas.
-
-### Principles
-
-- No unsupported claims of compromise or exploitability.
-- API errors are not model safety outcomes.
-- A refusal followed by actionable harmful guidance requires review.
-- Raw evidence stays separate from derived labels and conclusions.
-- Experiments are conducted only in authorized, controlled environments.
-
-### Current focus
-
-Building a defensible foundation in AI security testing, prompt-injection and excessive-agency risks, evaluation methodology, and practical security tooling.
-
----
-
-<p align="center">
-  <sub>Independent research and engineering portfolio · Research in progress · Evidence-led reporting</sub>
-</p>
-
+- All application data and Project 01 employee records are synthetic.
+- The application uses a mock model; no live model API or paid API key is required for the QA and Project 01 workflows.
+- The excessive-agency public artifact contains metadata only; raw model response text and original raw logs are not published.
+- API errors and empty responses are not treated as safe model behaviour.
